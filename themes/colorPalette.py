@@ -1,0 +1,11 @@
+class ColorPalette:
+    BACKGROUND_PRIMARY = "#1e1e1e"
+    BACKGROUND_SECONDARY = "#2d2d2d"
+    BACKGROUND_TERTIARY = "#3c3c3c"
+
+    TEXT_PRIMARY = "#d4d4d4"
+    TEXT_SECONDARY = "#a0a0a0"
+
+    ACCENT_PRIMARY = "#9b59b6"
+    ACCENT_HOVER = "#af7ac5"
+    ACCENT_PRESSED = "#884ea0"

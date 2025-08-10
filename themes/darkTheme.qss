@@ -1,0 +1,65 @@
+QWidget {
+    background-color: {{BACKGROUND_PRIMARY}};
+    color: {{TEXT_PRIMARY}};
+    font-family: Arial;
+    border: none;
+}
+
+QMainWindow {
+    background-color: {{BACKGROUND_SECONDARY}};
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+QPushButton {
+    background-color: {{ACCENT_PRIMARY}};
+    color: {{TEXT_PRIMARY}};
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+QPushButton:hover {
+    background-color: {{ACCENT_HOVER}};
+}
+
+QPushButton:pressed {
+    background-color: {{ACCENT_PRESSED}};
+}
+
+#Sidebar {
+    background-color: {{BACKGROUND_TERTIARY}};
+}
+
+#BackButton {
+    background-color: transparent;
+    color: {{TEXT_SECONDARY}};
+    font-size: 24px;
+    font-weight: bold;
+    max-width: 40px;
+    padding: 0px 8px;
+}
+
+#BackButton:hover {
+    color: {{TEXT_PRIMARY}};
+}
+
+#SidebarControlButton {
+    background-color: transparent;
+    color: {{TEXT_SECONDARY}};
+    font-family: "Arial";
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 0px;
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 20px;
+    max-height: 20px;
+}
+
+#SidebarControlButton:hover {
+    color: #ffffff;
+    background-color: #555555;
+}
