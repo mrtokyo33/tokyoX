@@ -4,6 +4,7 @@ from PyQt6.QtCore import Qt, pyqtSignal, pyqtSlot
 from .sidebar import Sidebar
 from .workspace import Workspace 
 from .propertiesPanel import PropertiesPanel
+from .debugPanel import DebugPanel
 
 class PhysicsView(QWidget):
     back_clicked = pyqtSignal()
@@ -17,16 +18,16 @@ class PhysicsView(QWidget):
 
         self.sidebar = Sidebar()
         self.workspace = Workspace()
-        
+        self.debug_panel = DebugPanel()
+
         canvas = self.workspace.canvas
-        self.properties_panel = PropertiesPanel(
-            canvas.default_radius, canvas.default_mass, canvas.default_color
-        )
+        self.properties_panel = PropertiesPanel()
         self.properties_panel.hide()
         
         main_layout.addWidget(self.sidebar)
         main_layout.addWidget(self.workspace)
         main_layout.addWidget(self.properties_panel)
+        main_layout.addWidget(self.debug_panel)
         main_layout.setStretch(1, 1)
 
         self.maximize_button = QPushButton("+")
@@ -41,22 +42,22 @@ class PhysicsView(QWidget):
         self.maximize_button.clicked.connect(self.sidebar.toggle)
 
         canvas.editing_toggled.connect(self.on_editing_toggled)
+        canvas.debug_info_updated.connect(self.debug_panel.update_info)
+        
         self.properties_panel.radius_changed.connect(lambda r: canvas.update_properties(r, "radius"))
         self.properties_panel.mass_changed.connect(lambda m: canvas.update_properties(m, "mass"))
         self.properties_panel.color_changed.connect(lambda c: canvas.update_properties(c, "color"))
+        self.properties_panel.preset_applied.connect(canvas.apply_preset)
 
-    @pyqtSlot()
-    def toggle_debug_overlay(self):
-        self.workspace.canvas.toggle_fps_display()
+    def toggle_debug_panel(self):
+        self.debug_panel.toggle()
 
     @pyqtSlot(dict)
     def on_editing_toggled(self, props):
         if not props:
             self.properties_panel.hide()
         else:
-            self.properties_panel.set_values(
-                props["radius"], props["mass"], props["color"]
-            )
+            self.properties_panel.set_values(props["radius"], props["mass"], props["color"])
             self.properties_panel.show()
 
     def on_sidebar_visibility_changed(self, is_visible):

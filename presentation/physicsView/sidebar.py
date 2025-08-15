@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout
 from PyQt6.QtCore import Qt, pyqtSignal
 from themes.colorPalette import ColorPalette
+import qtawesome as qta
 
 class Sidebar(QWidget):
     back_clicked = pyqtSignal()
@@ -21,11 +22,41 @@ class Sidebar(QWidget):
         self.main_layout.setSpacing(15)
 
         header_layout = QHBoxLayout()
-        back_button = QPushButton("←")
+        back_button = QPushButton()
+        back_button.setIcon(qta.icon('fa5s.arrow-left', color='#9b59b6'))
         back_button.setObjectName("BackButton")
+        back_button.setStyleSheet("""
+            QPushButton {
+                background-color: transparent;
+                border: none;
+                min-width: 20px;
+                max-width: 20px;
+                min-height: 20px;
+                max-height: 20px;
+            }
+            QPushButton:hover {
+                background-color: rgba(155, 89, 182, 0.2);
+                border-radius: 3px;
+            }
+        """)
         
-        minimize_button = QPushButton("−")
+        minimize_button = QPushButton()
+        minimize_button.setIcon(qta.icon('fa5s.minus', color='#9b59b6'))
         minimize_button.setObjectName("SidebarControlButton")
+        minimize_button.setStyleSheet("""
+            QPushButton {
+                background-color: transparent;
+                border: none;
+                min-width: 20px;
+                max-width: 20px;
+                min-height: 20px;
+                max-height: 20px;
+            }
+            QPushButton:hover {
+                background-color: rgba(155, 89, 182, 0.2);
+                border-radius: 3px;
+            }
+        """)
 
         header_layout.addWidget(back_button)
         header_layout.addStretch()
@@ -33,6 +64,24 @@ class Sidebar(QWidget):
 
         sidebar_title = QLabel("Physics Options")
         add_particle_button = QPushButton("Add Particle")
+        add_particle_button.setStyleSheet("""
+            QPushButton {
+                background-color: #9b59b6;
+                border: 1px solid #9b59b6;
+                color: white;
+                border-radius: 6px;
+                padding: 8px 16px;
+                font-weight: bold;
+            }
+            QPushButton:hover {
+                background-color: #af7ac5;
+                border-color: #af7ac5;
+            }
+            QPushButton:pressed {
+                background-color: #884ea0;
+                border-color: #884ea0;
+            }
+        """)
 
         self.main_layout.addLayout(header_layout)
         self.main_layout.addWidget(sidebar_title)

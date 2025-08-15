@@ -67,7 +67,7 @@ class AppCoordinator:
         app.setStyleSheet(qss_content)
 
     def connectSignals(self):
-        self.mainWindow.toggle_debug_signal.connect(self.physicsView.toggle_debug_overlay)
+        self.mainWindow.toggle_debug_signal.connect(self.physicsView.toggle_debug_panel)
         self.mainMenuView.open_scene_button.clicked.connect(self.showPhysicsScene)
         self.mainMenuView.calculator_button.clicked.connect(self.showCalculatorScene)
         self.physicsView.back_clicked.connect(self.showMainMenu)

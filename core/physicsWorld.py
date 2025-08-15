@@ -31,3 +31,4 @@ class PhysicsWorld:
 
         contacts = detector.detect_collisions(self.bodies, self.bounds)
         resolver.resolve_collisions(contacts)
+        return contacts

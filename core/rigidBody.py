@@ -11,7 +11,8 @@ class RigidBody:
         self.inverse_mass = 1.0 / self.mass if mass > 0 else 0.0
         
         self.restitution = 0.7
-        self.friction = 0.4
+        self.static_friction = 0.6
+        self.dynamic_friction = 0.4
 
     def add_force(self, force: Vector2D):
         self.force_accumulator += force
@@ -21,6 +22,9 @@ class RigidBody:
 
     def get_momentum(self):
         return self.velocity * self.mass
+    
+    def get_kinetic_energy(self):
+        return 0.5 * self.mass * (self.velocity.x**2 + self.velocity.y**2)
     
     def integrate(self, dt: float):
         if self.inverse_mass <= 0: return
